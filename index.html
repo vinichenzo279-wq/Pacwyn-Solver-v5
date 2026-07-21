@@ -326,7 +326,7 @@
 <meta property="og:description" content="Pacwyn Solver">
 <!-- VERSION: bump this AND the matching v-number in the <h1><span> below on every patch, however
      small — see the longer note next to the <h1> for why this matters. -->
-<title>Pacwyn Solver v5.5.2-iOS</title>
+<title>Pacwyn Solver v5.5.3-iOS</title>
 <!-- ABOUT THIS APP / DATA SOURCE:
      This tool is for PACWYN, a game that heavily parallels EA FC but is NOT FC — it uses FC's
      real player cards as a base and adds its own exclusive cards on top. That's why FC data is a
@@ -789,7 +789,7 @@ input[type=checkbox]{-webkit-appearance:checkbox!important;appearance:auto!impor
 input[type=checkbox]:disabled{opacity:.55!important}
 .ios-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-width:0}
 .ios-title-row h1{min-width:0;flex:1}
-.ios-credit{position:static;flex:0 1 180px;text-align:right;font-size:10px;line-height:1.35;color:var(--mut);overflow-wrap:anywhere}
+.ios-credit{position:static;flex:none;text-align:right;font-size:10px;line-height:1.35;color:var(--mut);overflow-wrap:anywhere}
 .ios-safe-banner,.ios-storage-warning{margin:8px 0 0;padding:9px 11px;border-radius:10px;border:1px solid var(--cyan-dim);background:rgba(11,42,51,.72);font-size:12px;display:flex;gap:7px;flex-wrap:wrap;align-items:center}
 .ios-safe-banner b{color:var(--cyan)}
 .ios-storage-warning{border-color:var(--warn);color:var(--warn)}
@@ -799,7 +799,41 @@ input[type=checkbox]:disabled{opacity:.55!important}
 button:disabled,.btn:disabled,[aria-disabled="true"]{opacity:.5!important;cursor:not-allowed!important;transform:none!important}
 .v5-shot-dialog,.live-axis-shot-dialog{max-height:calc(100dvh - var(--ios-safe-top) - var(--ios-safe-bottom) - 12px)!important;-webkit-overflow-scrolling:touch}
 @supports(height:100dvh){.view{min-height:calc(100dvh - 150px)}}
-@media(max-width:600px){.row{flex-wrap:wrap}.row>*{min-width:140px}.dbactions{grid-template-columns:1fr}.wrap{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}.ios-title-row{display:block}.ios-credit{text-align:left;margin-top:3px;max-width:none}.ios-safe-banner{line-height:1.35}}
+/* iOS mobile layout: keep unavailable screenshot features compact instead of repeating labels in every row. */
+.v5-shot-slot-btn,#v5ShotEditorButton,#v5ShotToolbar{display:none!important}
+.v5-shot-board-row{padding-right:9px!important}
+.ios-ocr-source-row{display:none!important}
+.ios-ocr-note{margin:6px 0 9px;padding:6px 8px;border-left:2px solid var(--warn);border-radius:0 7px 7px 0;background:rgba(255,179,64,.07);color:var(--mut);font-size:11px;line-height:1.4;overflow-wrap:anywhere}
+.ios-board-ocr-note{margin:0 0 10px}
+.ios-disabled-control{white-space:normal;overflow-wrap:anywhere}
+.panel,.note,details,.row,.xirow,.combo,.mg-result{min-width:0;max-width:100%}
+.panel,.note,details,.tiny,.ios-safe-banner,.ios-storage-warning{overflow-wrap:anywhere}
+input,select,textarea,button{max-width:100%}
+body{overflow-x:hidden}
+/* Eleven tabs cannot fit across a phone. Give each a stable touch width and scroll the bar cleanly. */
+.tabbar{overflow-x:auto;overflow-y:hidden;justify-content:flex-start;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x proximity}
+.tabbar::-webkit-scrollbar{display:none;width:0;height:0}
+.tabbar button{flex:0 0 72px!important;min-width:72px!important;max-width:72px!important;padding:8px 2px calc(10px + var(--ios-safe-bottom));font-size:9px;white-space:nowrap;scroll-snap-align:center}
+.tabbar button .ic{font-size:17px;margin-bottom:2px}
+header{padding-bottom:8px}
+.ios-safe-banner{padding:6px 9px;margin-top:5px;font-size:11px;line-height:1.3}
+.ios-storage-warning{padding:6px 9px;margin-top:5px;font-size:11px;line-height:1.3}
+@media(max-width:600px){
+  .row{flex-wrap:wrap}.row>*{min-width:140px}
+  .dbactions{grid-template-columns:1fr}
+  .wrap{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+  .ios-title-row{display:flex;flex-direction:column;gap:1px}
+  .ios-title-row h1{font-size:17px;line-height:1.2}
+  .ios-credit{text-align:left;margin-top:1px;max-width:none;font-size:9px;line-height:1.25}
+  .cap.sub{display:none}
+  .ios-safe-banner{display:block}
+  header{padding-top:calc(9px + var(--ios-safe-top));padding-bottom:7px}
+}
+@media(max-width:350px){
+  .tabbar button{flex-basis:68px!important;min-width:68px!important;max-width:68px!important}
+  .row>*{min-width:128px}
+  .panel{padding:11px}
+}
 </style>
 </head>
 <body>
@@ -7239,13 +7273,14 @@ COUNT-CLEAN IS NOT MEMBERSHIP-CLEAN: Argentina previously reconciled at 477 only
 <!-- v5.4.23 — UI COPY CLEANUP. Removed implementation-history and proof-style explanations from Mini-Games, RTG manager/pruning help and Live Play XI screenshot import. Functional rules and review warnings remain; solver, OCR and database logic are unchanged. -->
 <!-- v5.5.0-iOS — STANDALONE IOS SAFE BUILD. One-worker searches, hard search limits, touch-safe controls, safe-area layout, no synchronous worker fallbacks, and clear iOS availability labels. Screenshot OCR, Ground Truth, multi-worker search, search diversity, coupled calibration, exhaustive bench analysis and unlimited searches are disabled. Player and manager data are unchanged. -->
 <!-- v5.5.1-iOS — MINI-GAME REPORT NOTE / CREDITS. Added a bottom note asking users to report false or missing mini-game results, and added pacyswaz to Special thanks. No logic or database data changed. -->
+<!-- v5.5.3-iOS — IOS MOBILE UI REPAIR. Removed repeated per-slot OCR labels, collapsed unavailable screenshot controls into compact notices, made the bottom navigation cleanly scrollable, compacted the header, and added mobile overflow guards without changing solver or database logic. -->
 <!-- v5.5.2-iOS — IOS PORT RUNTIME REPAIR. Moved iOS limits into executable scope, repaired missing dependencies in Draft/bench/OOP/RTG/SBC/Draft Cups/H2H workers, restored native Safari checkboxes, and rebuilt the header flow. Databases are unchanged. -->
 <div class="ios-title-row">
-  <h1 class="cap">&#11041; Pacwyn Solver <span style="font-size:11px;opacity:.65;font-weight:500;letter-spacing:0">v5.5.2-iOS</span></h1>
+  <h1 class="cap">&#11041; Pacwyn Solver <span style="font-size:11px;opacity:.65;font-weight:500;letter-spacing:0">v5.5.3-iOS</span></h1>
   <div class="ios-credit">Created by <b style="color:var(--ink)">Chenzo</b> · <span style="opacity:.8">Special thanks to BWFCPackfan and pacyswaz</span></div>
 </div>
 <div class="cap sub">pacwyn optimiser</div>
-<div id="iosSafeBanner" class="ios-safe-banner"><b>iOS safe build</b><span>8M Draft cap · one background worker · unavailable tools are labelled in place.</span></div>
+<div id="iosSafeBanner" class="ios-safe-banner"><b>iOS build</b><span>8M search cap · one worker · device-safe limits applied.</span></div>
 <div id="iosStorageWarning" class="ios-storage-warning" style="display:none"><b>Browser storage is unavailable.</b> Use Export to keep your work.</div>
 </header>
 
@@ -25132,29 +25167,69 @@ setTimeout(()=>{try{_mgHiddenRender();_mgWordRender();}catch(e){}},0);
 (function(){
 'use strict';
 const MAXM=8;
+const OCR_NOTE='Screenshot import is unavailable in this iOS build. Use manual entry.';
 function noteUnavailable(el,text){
-  if(!el)return;el.disabled=true;el.setAttribute('aria-disabled','true');el.classList.add('ios-disabled-control');
+  if(!el)return;
+  el.disabled=true;
+  el.setAttribute('aria-disabled','true');
+  el.classList.add('ios-disabled-control');
   if(text)el.textContent=text;
 }
+function addOcrNote(anchor,text){
+  if(!anchor)return;
+  const special=anchor.closest&&anchor.closest('#liveOwnShotBox,#liveAxisShotBox');
+  if(special){
+    if(special.querySelector('[data-ios-ocr-note]'))return;
+    special.innerHTML='';
+    const n=document.createElement('div');n.className='ios-ocr-note';n.dataset.iosOcrNote='1';n.textContent=text||OCR_NOTE;special.appendChild(n);return;
+  }
+  const row=anchor.closest&&anchor.closest('.row');
+  const host=row||anchor.parentElement;
+  if(!host)return;
+  const next=host.nextElementSibling;
+  if(next&&next.matches&&next.matches('[data-ios-ocr-note]')){host.classList.add('ios-ocr-source-row');return;}
+  const n=document.createElement('div');n.className='ios-ocr-note';n.dataset.iosOcrNote='1';n.textContent=text||OCR_NOTE;
+  host.classList.add('ios-ocr-source-row');host.insertAdjacentElement('afterend',n);
+}
 function isOcrControl(el){
-  const t=(el.textContent||'').toLowerCase(),oc=(el.getAttribute&&((el.getAttribute('onclick')||'')+' '+(el.getAttribute('onchange')||'')+' '+(el.id||''))).toLowerCase();
-  return /screenshot|ocr|📷/.test(t)||/(v5shot|liveaxisshot|liveownshot|mgoc|mghiddenocr|mgwordocr|mglinksocr)/.test(oc);
+  if(!el||!el.matches)return false;
+  if(el.closest('.v5-shot-modal,.live-axis-shot-modal'))return false; // hidden implementation dialogs are never opened in this build
+  if(el.matches('.v5-shot-slot-btn,#v5ShotEditorButton,#v5ShotToolbar'))return true;
+  const id=(el.id||'').toLowerCase(), cls=String(el.className||'').toLowerCase();
+  const own=(el.textContent||'').trim().toLowerCase();
+  const attrs=((el.getAttribute('onclick')||'')+' '+(el.getAttribute('onchange')||'')).toLowerCase();
+  return /(?:screenshot|ocr|📷)/.test(own)||/(?:v5shot|liveaxisshot|liveownshot|mghiddenocr|mgwordocr|mglinksocr)/.test(id+' '+cls+' '+attrs);
+}
+function suppressOcrControl(el){
+  if(!el)return;
+  if(el.matches('.v5-shot-slot-btn,#v5ShotEditorButton')){el.remove();return;}
+  if(el.id==='v5ShotToolbar'){el.remove();return;}
+  if(el.tagName==='INPUT'){el.disabled=true;el.hidden=true;el.style.display='none';return;}
+  if(el.tagName==='BUTTON')addOcrNote(el);
+  else if(el.tagName==='LABEL'){el.classList.add('ios-ocr-source-row');}
+}
+function ensureBoardNote(){
+  const wrap=document.querySelector('#v-cards .wrap');if(!wrap)return;
+  let n=wrap.querySelector('.ios-board-ocr-note');
+  if(!n){n=document.createElement('div');n.className='ios-ocr-note ios-board-ocr-note';n.textContent='Draft-slot screenshot import is unavailable on iOS; tap a slot to add picks manually.';const empty=document.getElementById('boardEmpty');if(empty)empty.insertAdjacentElement('afterend',n);else wrap.prepend(n);}
 }
 function harden(root){
   root=root&&root.querySelectorAll?root:document;
-  const controls=[];if(root.matches&&root.matches('button,label,input[type=file]'))controls.push(root);controls.push(...root.querySelectorAll('button,label,input[type=file]'));
-  controls.forEach(el=>{
-    if(isOcrControl(el)){
-      if(el.tagName==='BUTTON')noteUnavailable(el,'Screenshot OCR unavailable on iOS');
-      else if(el.tagName==='INPUT')el.disabled=true;
-      else{el.style.pointerEvents='none';el.style.opacity='.55';const inp=el.querySelector('input[type=file]');if(inp)inp.disabled=true;}
-    }
-  });
+  const known=[];
+  if(root.matches&&root.matches('.v5-shot-slot-btn,#v5ShotEditorButton,#v5ShotToolbar,button,input[type=file],label'))known.push(root);
+  known.push(...root.querySelectorAll('.v5-shot-slot-btn,#v5ShotEditorButton,#v5ShotToolbar,button,input[type=file],label'));
+  known.forEach(el=>{if(isOcrControl(el))suppressOcrControl(el);});
   const buttons=[];if(root.matches&&root.matches('button'))buttons.push(root);buttons.push(...root.querySelectorAll('button'));
   buttons.forEach(b=>{
+    if(b.closest('.v5-shot-modal,.live-axis-shot-modal'))return;
     const t=(b.textContent||'').trim().toLowerCase();
     if(t.includes('search to the end')||t.includes('search much longer')||t.includes('re-run without workers')||t.includes('rerun without workers'))noteUnavailable(b,'Unavailable on iOS');
   });
+  ensureBoardNote();
+}
+function centerActiveTab(){
+  const b=document.querySelector('.tabbar button.on');if(!b)return;
+  try{b.scrollIntoView({behavior:'auto',block:'nearest',inline:'center'});}catch(e){}
 }
 function clampUi(){
   document.documentElement.classList.add('ios-safe-build');
@@ -25172,7 +25247,7 @@ function clampUi(){
   const rf=document.getElementById('rtgFinalistCount');if(rf){rf.max='12';if(Number(rf.value)>12)rf.value='12';}
   const rr=document.getElementById('rtgRepairEnabled');if(rr){rr.checked=false;rr.disabled=true;}
   ['gtRunBtn','gtEscalateBtn','gtStopBtn'].forEach(id=>noteUnavailable(document.getElementById(id),id==='gtStopBtn'?'Stop':'Unavailable on iOS'));
-  harden(document);
+  harden(document);centerActiveTab();
   try{if(typeof saveAdvSettings==='function')saveAdvSettings();}catch(e){}
 }
 function storageCheck(){
@@ -25180,8 +25255,9 @@ function storageCheck(){
   try{const k='__pacwyn_ios_storage_test__';localStorage.setItem(k,'1');localStorage.removeItem(k);}
   catch(e){if(w)w.style.display='flex';}
 }
-window._mgOcrPick=function(){const out=document.getElementById('mgHiddenOcrReview')||document.getElementById('mgWordOcrReview')||document.getElementById('mgLinksOcrReview');if(out)out.innerHTML='<div class="tiny ios-limit-note">Screenshot OCR is unavailable in the iOS safe build.</div>';};
-window.runGroundTruthSolver=window.escalateGroundTruthSolver=function(){const p=document.getElementById('gtOut')||document.getElementById('liveGroundTruthPanel');if(p)p.insertAdjacentHTML('afterbegin','<div class="note ios-limit-note">Ground Truth is unavailable in the iOS safe build.</div>');};
+window._mgOcrPick=function(){const out=document.getElementById('mgHiddenOcrReview')||document.getElementById('mgWordOcrReview')||document.getElementById('mgLinksOcrReview');if(out)out.innerHTML='<div class="ios-ocr-note">'+OCR_NOTE+'</div>';};
+window.runGroundTruthSolver=window.escalateGroundTruthSolver=function(){const p=document.getElementById('gtOut')||document.getElementById('liveGroundTruthPanel');if(p)p.insertAdjacentHTML('afterbegin','<div class="note ios-limit-note">Ground Truth is unavailable in the iOS build.</div>');};
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.tabbar button'))setTimeout(centerActiveTab,0);},true);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{clampUi();storageCheck();});else{clampUi();storageCheck();}
 setTimeout(clampUi,250);setTimeout(clampUi,1000);
 new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1)harden(n);}).observe(document.documentElement,{subtree:true,childList:true});
